@@ -13,3 +13,7 @@ __pycache__/
 # Generated datasets
 data/raw/
 data/processed/
+
+node_modules/
+package.json
+package-lock.json
