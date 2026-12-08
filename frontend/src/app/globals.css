@@ -3,6 +3,8 @@
    Used by Login and Signup (Plum + Gold Theme)
 ========================================= */
 @import "tailwindcss";
+@import "tailwindcss";
+@custom-variant dark (&:where(.diq-dark, .diq-dark *, .diq-dark-mode, .diq-dark-mode *));
 
 .auth-page {
   min-height: 100vh;
@@ -1828,6 +1830,7 @@
 .diq-shell ::-webkit-scrollbar-thumb:hover {
   background: #b98200;
 }
+
 /* =========================================
    REPLAYABLE HERO & FEATURES ANIMATIONS
 ========================================= */
@@ -1963,6 +1966,7 @@
     transition: none !important;
   }
 }
+
 .process-reveal-card.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -1976,6 +1980,7 @@
     transition: none !important;
   }
 }
+
 /* =========================================
    AUTH LEFT / RIGHT ENTRANCE ANIMATION
 ========================================= */
@@ -2017,4 +2022,224 @@
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* =========================================================
+   CONSOLIDATED DASHBOARD DARK THEME (PLUM + GOLD, NO FLICKER)
+========================================================= */
+
+html.diq-dark-mode,
+html.diq-dark-mode body {
+  background-color: #150c18;
+  color: #f6f0f8;
+}
+
+.diq-shell.diq-dark,
+html.diq-dark-mode .diq-shell {
+  background-color: #150c18;
+  color: #f6f0f8;
+}
+
+.diq-shell.diq-dark *,
+html.diq-dark-mode .diq-shell * {
+  transition-property: none !important;
+}
+
+/* Sidebar */
+.diq-shell.diq-dark aside,
+html.diq-dark-mode .diq-shell aside {
+  background-color: #1c1120;
+  border-color: #34213b;
+}
+
+/* Primary cards */
+.diq-shell.diq-dark .diq-card,
+html.diq-dark-mode .diq-shell .diq-card {
+  background-color: #221627;
+  border-color: #392542;
+  color: #f6f0f8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+/* Inner sub-cards & light surface tiles */
+.diq-shell.diq-dark .bg-white,
+.diq-shell.diq-dark .diq-card .bg-white,
+.diq-shell.diq-dark .diq-card [class*="bg-white"],
+html.diq-dark-mode .diq-shell .bg-white,
+html.diq-dark-mode .diq-shell .diq-card .bg-white,
+html.diq-dark-mode .diq-shell .diq-card [class*="bg-white"] {
+  background-color: #2a1b31;
+  border-color: #402b4a;
+  color: #f6f0f8;
+}
+
+.diq-shell.diq-dark [class*="bg-[#fffdf9]"],
+.diq-shell.diq-dark [class*="bg-[#fff9e9]"],
+html.diq-dark-mode .diq-shell [class*="bg-[#fffdf9]"],
+html.diq-dark-mode .diq-shell [class*="bg-[#fff9e9]"] {
+  background-color: #2b1c32;
+  border-color: #412b4b;
+  color: #f6f0f8;
+}
+
+.diq-shell.diq-dark [class*="bg-[#fff4d6]"],
+html.diq-dark-mode .diq-shell [class*="bg-[#fff4d6]"] {
+  background-color: rgba(249, 189, 32, 0.16);
+  border-color: rgba(249, 189, 32, 0.35);
+  color: #f9bd20;
+}
+
+/* Borders & text contrast */
+.diq-shell.diq-dark [class*="border-[#eee8ef]"],
+.diq-shell.diq-dark .divide-\[\#eee8ef\] > :not([hidden]) ~ :not([hidden]),
+html.diq-dark-mode .diq-shell [class*="border-[#eee8ef]"],
+html.diq-dark-mode .diq-shell .divide-\[\#eee8ef\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #36233e;
+}
+
+.diq-shell.diq-dark h1,
+.diq-shell.diq-dark h2,
+.diq-shell.diq-dark h3,
+.diq-shell.diq-dark h4,
+.diq-shell.diq-dark .diq-title,
+.diq-shell.diq-dark [class*="text-[#321b35]"],
+.diq-shell.diq-dark [class*="text-[#4e3d52]"],
+html.diq-dark-mode .diq-shell h1,
+html.diq-dark-mode .diq-shell h2,
+html.diq-dark-mode .diq-shell h3,
+html.diq-dark-mode .diq-shell h4,
+html.diq-dark-mode .diq-shell .diq-title,
+html.diq-dark-mode .diq-shell [class*="text-[#321b35]"],
+html.diq-dark-mode .diq-shell [class*="text-[#4e3d52]"] {
+  color: #f5eff8;
+}
+
+.diq-shell.diq-dark .diq-muted,
+.diq-shell.diq-dark [class*="text-[#77717b]"],
+html.diq-dark-mode .diq-shell .diq-muted,
+html.diq-dark-mode .diq-shell [class*="text-[#77717b]"] {
+  color: #b8adc0;
+}
+
+.diq-shell.diq-dark .diq-card h2,
+.diq-shell.diq-dark .diq-card h3,
+.diq-shell.diq-dark .diq-card h4,
+.diq-shell.diq-dark .diq-card p,
+.diq-shell.diq-dark .diq-card strong,
+.diq-shell.diq-dark .diq-card a,
+html.diq-dark-mode .diq-shell .diq-card h2,
+html.diq-dark-mode .diq-shell .diq-card h3,
+html.diq-dark-mode .diq-shell .diq-card h4,
+html.diq-dark-mode .diq-shell .diq-card p,
+html.diq-dark-mode .diq-shell .diq-card strong,
+html.diq-dark-mode .diq-shell .diq-card a {
+  color: #f6f0f8;
+}
+
+.diq-shell.diq-dark .diq-card [class*="text-2xl"],
+.diq-shell.diq-dark .diq-card [class*="text-3xl"],
+.diq-shell.diq-dark .diq-card [class*="text-[24px]"],
+.diq-shell.diq-dark .diq-card [class*="text-[28px]"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-2xl"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-3xl"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-[24px]"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-[28px]"] {
+  color: #ffffff;
+}
+
+.diq-shell.diq-dark .diq-card [class*="text-indigo-"],
+.diq-shell.diq-dark .diq-card [class*="text-blue-"],
+.diq-shell.diq-dark .diq-card [class*="text-violet-"],
+.diq-shell.diq-dark .diq-card [class*="text-purple-"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-indigo-"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-blue-"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-violet-"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-purple-"] {
+  color: #fde68a;
+}
+
+/* Active nav, gold buttons, inputs & scrollbars */
+.diq-shell.diq-dark aside a[class*="bg-[#321b35]"],
+html.diq-dark-mode .diq-shell aside a[class*="bg-[#321b35]"] {
+  background-color: #3d2242;
+  color: #ffffff;
+  border: 1px solid rgba(249, 189, 32, 0.35);
+}
+
+.diq-shell.diq-dark a[class*="bg-[#f9bd20]"],
+.diq-shell.diq-dark button[class*="bg-[#f9bd20]"],
+html.diq-dark-mode .diq-shell a[class*="bg-[#f9bd20]"],
+html.diq-dark-mode .diq-shell button[class*="bg-[#f9bd20]"] {
+  background-color: #f9bd20;
+  color: #241328;
+}
+
+.diq-shell.diq-dark input,
+.diq-shell.diq-dark select,
+.diq-shell.diq-dark textarea,
+html.diq-dark-mode .diq-shell input,
+html.diq-dark-mode .diq-shell select,
+html.diq-dark-mode .diq-shell textarea {
+  background-color: #19101d;
+  border-color: #3d2846;
+  color: #f6f0f8;
+}
+
+.diq-shell.diq-dark tr:hover,
+html.diq-dark-mode .diq-shell tr:hover {
+  background-color: #26192b;
+}
+
+.diq-shell.diq-dark ::-webkit-scrollbar-thumb,
+html.diq-dark-mode .diq-shell ::-webkit-scrollbar-thumb {
+  background: #46314e;
+}
+
+.diq-shell.diq-dark ::-webkit-scrollbar-thumb:hover,
+html.diq-dark-mode .diq-shell ::-webkit-scrollbar-thumb:hover {
+  background: #f9bd20;
+}
+
+/* =========================================================
+   TARGETED FIX FOR REMAINING WHITE ROWS & PILLS
+========================================================= */
+
+/* Automated Policy Objectives rows & any remaining white surface pills */
+.diq-shell.diq-dark .bg-white,
+html.diq-dark-mode .diq-shell .bg-white {
+  background-color: #26182c !important;
+  border-color: #3d2846 !important;
+  color: #f6f0f8 !important;
+}
+
+.diq-shell.diq-dark .bg-white *,
+html.diq-dark-mode .diq-shell .bg-white * {
+  color: #f6f0f8 !important;
+}
+
+/* Keep small status/severity badges readable with dark text on soft tint */
+.diq-shell.diq-dark span[class*="rounded-full"],
+.diq-shell.diq-dark span[class*="rounded-md"],
+html.diq-dark-mode .diq-shell span[class*="rounded-full"],
+html.diq-dark-mode .diq-shell span[class*="rounded-md"] {
+  color: #1c1020 !important;
+}
+
+/* =========================================================
+   AUTONOMY RATE KPI TEXT VISIBILITY IN DARK THEME
+========================================================= */
+
+.diq-shell.diq-dark .diq-card .text-3xl,
+.diq-shell.diq-dark .diq-card .text-4xl,
+.diq-shell.diq-dark .diq-card [class*="text-[28px]"],
+.diq-shell.diq-dark .diq-card [class*="text-[30px]"],
+.diq-shell.diq-dark .diq-card [class*="text-[32px]"],
+.diq-shell.diq-dark .diq-card [class*="text-[36px]"],
+html.diq-dark-mode .diq-shell .diq-card .text-3xl,
+html.diq-dark-mode .diq-shell .diq-card .text-4xl,
+html.diq-dark-mode .diq-shell .diq-card [class*="text-[28px]"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-[30px]"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-[32px]"],
+html.diq-dark-mode .diq-shell .diq-card [class*="text-[36px]"] {
+  color: #ffffff !important;
 }

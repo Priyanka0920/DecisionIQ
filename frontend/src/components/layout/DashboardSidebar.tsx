@@ -25,6 +25,8 @@ import {
   ChevronsUpDown,
   User,
   LogOut,
+  Moon,
+  Sun,
 } from "lucide-react";
 
 interface NavItem {
@@ -73,11 +75,32 @@ const NAV_SECTIONS: NavSection[] = [
   },
 ];
 
+const THEME_STORAGE_KEY = "diq_dashboard_theme";
+
+function getSavedTheme(): "light" | "dark" {
+  if (typeof window === "undefined") return "light";
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function applyDashboardTheme(mode: "light" | "dark") {
+  if (typeof document === "undefined") return;
+  const isDark = mode === "dark";
+  document.documentElement.classList.toggle("diq-dark-mode", isDark);
+  document.querySelectorAll(".diq-shell").forEach((el) => {
+    el.classList.toggle("diq-dark", isDark);
+  });
+}
+
 export default function DashboardSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(() => getSavedTheme());
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     MONITOR: true,
     ACT: true,
@@ -86,6 +109,12 @@ export default function DashboardSidebar() {
   });
 
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const synced = getSavedTheme();
+    setTheme(synced);
+    applyDashboardTheme(synced);
+  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -101,6 +130,19 @@ export default function DashboardSidebar() {
     setOpenSections((prev) => ({ ...prev, [title]: !prev[title] }));
   };
 
+  const handleToggleTheme = () => {
+    const next: "light" | "dark" = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage error
+      }
+    }
+    applyDashboardTheme(next);
+  };
+
   const handleLogout = () => {
     setMenuOpen(false);
     if (typeof window !== "undefined") {
@@ -114,7 +156,7 @@ export default function DashboardSidebar() {
     <aside
       className={`sticky top-0 h-screen shrink-0 ${
         collapsed ? "w-[78px]" : "w-[260px]"
-      } overflow-y-auto bg-[#fffdf9] border-r border-[#eee8ef] flex flex-col justify-between transition-all duration-200 select-none z-30`}
+      } overflow-y-auto bg-[#fffdf9] border-r border-[#eee8ef] flex flex-col justify-between transition-[width] duration-200 select-none z-30`}
     >
       {/* Top Brand + Primary Actions + Navigation */}
       <div className="p-4">
@@ -261,6 +303,24 @@ export default function DashboardSidebar() {
                 <User className="w-3.5 h-3.5 text-[#77717b]" />
                 <span>Workspace Profile</span>
               </Link>
+
+              <button
+                type="button"
+                onClick={handleToggleTheme}
+                className="w-full flex items-center justify-between px-3.5 py-2 text-[12.5px] font-medium text-[#4e3d52] hover:bg-[#fff9e9] hover:text-[#321b35] transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  {theme === "light" ? (
+                    <Moon className="w-3.5 h-3.5 text-[#b98200]" />
+                  ) : (
+                    <Sun className="w-3.5 h-3.5 text-[#f9bd20]" />
+                  )}
+                  <span>{theme === "light" ? "Dark Theme" : "Light Theme"}</span>
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-[#fff4d6] text-[#b98200] text-[10px] font-extrabold uppercase">
+                  {theme}
+                </span>
+              </button>
             </div>
 
             <div className="pt-1 border-t border-[#eee8ef]">

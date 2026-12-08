@@ -21,9 +21,9 @@ export default function DashboardOverview() {
   return (
     <div className="px-7 pb-10 space-y-5">
       {/* Backend Notice Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A]">
-        <div className="flex items-center gap-2.5 text-[13px] text-[#92400E]">
-          <AlertCircle className="w-4 h-4 text-[#D97706] shrink-0" />
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#FFFBEB] dark:bg-[#2a1d14] border border-[#FDE68A] dark:border-[#f9bd20]/35">
+        <div className="flex items-center gap-2.5 text-[13px] text-[#92400E] dark:text-[#fcd34d]">
+          <AlertCircle className="w-4 h-4 text-[#D97706] dark:text-[#f9bd20] shrink-0" />
           <span>
             <strong className="font-semibold">Backend Notice:</strong> FastAPI backend currently unreachable at{" "}
             <code className="font-mono text-[12px]">http://localhost:8000</code>. Displaying verified Phase 1 retail dataset.
@@ -35,7 +35,7 @@ export default function DashboardOverview() {
             setRetrying(true);
             setTimeout(() => setRetrying(false), 700);
           }}
-          className="px-3 py-1.5 rounded-lg bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B]/30 text-[12px] font-semibold text-[#92400E] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-[#FEF3C7] hover:bg-[#FDE68A] dark:bg-[#3a2816] dark:hover:bg-[#4a331c] border border-[#F59E0B]/30 dark:border-[#f9bd20]/40 text-[12px] font-semibold text-[#92400E] dark:text-[#fcd34d] cursor-pointer"
         >
           {retrying ? "Checking..." : "Retry Connection"}
         </button>

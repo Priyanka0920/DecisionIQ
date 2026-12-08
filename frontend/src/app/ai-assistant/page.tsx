@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Sparkles, Send } from "lucide-react";
 import DashboardSidebar from "@/components/layout/DashboardSidebar";
 import DashboardHeader from "@/components/layout/DashboardHeader";
@@ -43,13 +43,15 @@ export default function AiAssistantPage() {
     },
   ]);
   const [input, setInput] = useState("");
+  const msgSeq = useRef(1);
 
   const handleSend = (promptText?: string) => {
     const query = (promptText ?? input).trim();
     if (!query) return;
 
+    const seq = msgSeq.current++;
     const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${seq}`,
       role: "user",
       content: query,
       timestamp: "Just now",
@@ -60,7 +62,7 @@ export default function AiAssistantPage() {
       `Analyzed 7,432,685 demand rows for "${query}": Overall service level sits at 91.6% across 4 store hubs, with 37 SKUs currently flagged for proactive replenishment review.`;
 
     const botMsg: ChatMessage = {
-      id: `bot-${Date.now() + 1}`,
+      id: `bot-${seq}`,
       role: "assistant",
       content: replyText,
       timestamp: "Just now",
@@ -91,43 +93,43 @@ export default function AiAssistantPage() {
                 msg.role === "assistant" ? (
                   <div
                     key={msg.id}
-                    className="max-w-3xl rounded-2xl bg-[#FAFAFB] border border-[#F3F4F6] p-5"
+                    className="max-w-3xl rounded-2xl bg-[#FAFAFB] dark:bg-[#2a1b31] border border-[#F3F4F6] dark:border-[#402b4a] p-5"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <span className="w-6 h-6 rounded-md bg-[#C25E28] text-white flex items-center justify-center">
                           <Sparkles className="w-3.5 h-3.5" />
                         </span>
-                        <span className="text-[13px] font-bold text-[#111827]">
+                        <span className="text-[13px] font-bold text-[#111827] dark:text-white">
                           DecisionIQ AI
                         </span>
                       </div>
-                      <span className="text-[11px] text-[#9CA3AF]">{msg.timestamp}</span>
+                      <span className="text-[11px] text-[#9CA3AF] dark:text-[#b8adc0]">{msg.timestamp}</span>
                     </div>
 
-                    <p className="text-[13.5px] text-[#374151] leading-relaxed whitespace-pre-line">
+                    <p className="text-[13.5px] text-[#374151] dark:text-[#e6def0] leading-relaxed whitespace-pre-line">
                       {msg.content}
                     </p>
 
                     {msg.showMetrics && (
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-                        <div className="p-3.5 rounded-xl bg-white border border-[#E5E7EB]">
-                          <div className="text-[11px] text-[#6B7280]">Analyzed Records</div>
-                          <div className="text-[15px] font-extrabold text-[#111827] tabular-nums mt-0.5">
+                        <div className="p-3.5 rounded-xl bg-white dark:bg-[#1e1324] border border-[#E5E7EB] dark:border-[#3d2846]">
+                          <div className="text-[11px] text-[#6B7280] dark:text-[#b8adc0]">Analyzed Records</div>
+                          <div className="text-[15px] font-extrabold text-[#111827] dark:text-white tabular-nums mt-0.5">
                             7,432,685
                           </div>
                         </div>
 
-                        <div className="p-3.5 rounded-xl bg-white border border-[#E5E7EB]">
-                          <div className="text-[11px] text-[#6B7280]">Active SKUs</div>
-                          <div className="text-[15px] font-extrabold text-[#111827] tabular-nums mt-0.5">
+                        <div className="p-3.5 rounded-xl bg-white dark:bg-[#1e1324] border border-[#E5E7EB] dark:border-[#3d2846]">
+                          <div className="text-[11px] text-[#6B7280] dark:text-[#b8adc0]">Active SKUs</div>
+                          <div className="text-[15px] font-extrabold text-[#111827] dark:text-white tabular-nums mt-0.5">
                             28,182
                           </div>
                         </div>
 
-                        <div className="p-3.5 rounded-xl bg-white border border-[#E5E7EB]">
-                          <div className="text-[11px] text-[#6B7280]">Store Locations</div>
-                          <div className="text-[15px] font-extrabold text-[#111827] mt-0.5">
+                        <div className="p-3.5 rounded-xl bg-white dark:bg-[#1e1324] border border-[#E5E7EB] dark:border-[#3d2846]">
+                          <div className="text-[11px] text-[#6B7280] dark:text-[#b8adc0]">Store Locations</div>
+                          <div className="text-[15px] font-extrabold text-[#111827] dark:text-white mt-0.5">
                             4 Hubs
                           </div>
                         </div>
@@ -150,7 +152,7 @@ export default function AiAssistantPage() {
         {/* Bottom Suggested Queries + Input Bar */}
         <div className="px-7 pb-8 space-y-3">
           <div>
-            <div className="text-[10.5px] font-bold tracking-wider text-[#6B7280] uppercase mb-2">
+            <div className="text-[10.5px] font-bold tracking-wider text-[#6B7280] dark:text-[#b8adc0] uppercase mb-2">
               SUGGESTED RETAIL QUERIES
             </div>
             <div className="flex flex-wrap gap-2">
@@ -159,7 +161,7 @@ export default function AiAssistantPage() {
                   key={q}
                   type="button"
                   onClick={() => handleSend(q)}
-                  className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px] font-medium text-[#374151] transition-colors cursor-pointer text-left"
+                  className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#221627] hover:bg-[#F9FAFB] dark:hover:bg-[#2d1e36] border border-[#E5E7EB] dark:border-[#392542] text-[12.5px] font-medium text-[#374151] dark:text-[#f6f0f8] transition-colors cursor-pointer text-left"
                 >
                   {q}
                 </button>
@@ -172,19 +174,19 @@ export default function AiAssistantPage() {
               e.preventDefault();
               handleSend();
             }}
-            className="flex items-center gap-3 p-2 pl-4 rounded-2xl bg-white border border-[#E5E7EB] shadow-2xs"
+            className="flex items-center gap-3 p-2 pl-4 rounded-2xl bg-white dark:bg-[#221627] border border-[#E5E7EB] dark:border-[#392542] shadow-2xs"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question about inventory, demand, discounts, or risk..."
-              className="flex-1 text-[13.5px] text-[#111827] placeholder:text-[#9CA3AF] bg-transparent focus:outline-none"
+              className="flex-1 text-[13.5px] text-[#111827] dark:text-white placeholder:text-[#9CA3AF] dark:placeholder:text-[#9f93ab] bg-transparent focus:outline-none"
             />
             <button
               type="submit"
               aria-label="Send query"
-              className="w-9 h-9 rounded-xl bg-[#9CA3AF] hover:bg-[#141518] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="w-9 h-9 rounded-xl bg-[#9CA3AF] hover:bg-[#141518] dark:bg-[#f9bd20] dark:hover:bg-[#e5aa12] text-white dark:text-[#241328] flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>
